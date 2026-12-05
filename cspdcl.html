@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSPDCL Complaint Management System | Chhattisgarh State Power Distribution Co. Ltd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* CSS VARIABLES & DESIGN TOKENS */
+:root {
+  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Light Theme */
+  --bg-app: #f4f6fa;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #f8fafc;
+  --bg-input: #ffffff;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+
+  /* Brand / Electric Utility Palette */
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --primary-light: #e0f2fe;
+  --primary-subtle: #f0f9ff;
+  --primary-glow: rgba(2, 132, 199, 0.15);
+
+  /* Semantic Colors */
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+
+  --info: #2563eb;
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+  --transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* CUSTOM SCROLLBARS */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+[data-theme="dark"] {
+  --bg-app: #0b1120;
+  --bg-card: #131d33;
+  --bg-card-subtle: #192642;
+  --bg-input: #17233d;
+  --border-subtle: #243552;
+  --border-strong: #33496d;
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+
+  --primary: #38bdf8;
+  --primary-hover: #0284c7;
+  --primary-light: #0c2d48;
+  --primary-subtle: #082236;
+  --primary-glow: rgba(56, 189, 248, 0.2);
+
+  --success: #34d399;
+  --success-bg: rgba(6, 78, 59, 0.45);
+  --success-border: #065f46;
+
+  --warning: #fbbf24;
+  --warning-bg: rgba(120, 53, 15, 0.45);
+  --warning-border: #78350f;
+
+  --danger: #f87171;
+  --danger-bg: rgba(127, 29, 29, 0.5);
+  --danger-border: #7f1d1d;
+
+  --info: #60a5fa;
+  --info-bg: rgba(30, 58, 138, 0.45);
+  --info-border: #1e3a8a;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+}
+
+/* RESET & BASE */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* HEADER & NAVBAR */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 4px 10px var(--primary-glow);
+  flex-shrink: 0;
+}
+
+.brand-text h1 {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-main);
+}
+
+.brand-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.5px;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* SEGMENTED SWITCH */
+.segmented-control {
+  display: inline-flex;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 4px;
+  gap: 4px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.seg-btn:hover {
+  color: var(--text-main);
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 6px var(--primary-glow);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pill-helpline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+}
+
+.pill-helpline svg {
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.btn-icon {
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-icon:hover {
+  color: var(--text-main);
+  background: var(--border-subtle);
+}
+
+/* MAIN CONTENT */
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  width: 100%;
+  flex: 1;
+}
+
+/* TOP HERO / CONTEXT BAR */
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.hero-title h2 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+.hero-title p {
+  color: var(--text-muted);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--success);
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--success);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7);
+  animation: pulse-dot 1.8s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(5, 150, 105, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+}
+
+.hero-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* TOGGLE SWITCH COMPONENT */
+.switch-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  background: var(--bg-card);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch-toggle {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.switch-toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: var(--transition);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+input[type="checkbox"]:checked + .switch-toggle {
+  background: var(--primary);
+}
+
+input[type="checkbox"]:checked + .switch-toggle::after {
+  transform: translateX(18px);
+}
+
+/* CARDS & PANELS */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  position: relative;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* KPI STATS ROW */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  cursor: pointer;
+  border-left: 4px solid transparent;
+}
+
+.kpi-card.active-filter {
+  outline: 2px solid var(--primary);
+  background: var(--primary-subtle);
+}
+
+.kpi-card.kpi-blue { border-left-color: var(--primary); }
+.kpi-card.kpi-danger { border-left-color: var(--danger); }
+.kpi-card.kpi-success { border-left-color: var(--success); }
+.kpi-card.kpi-purple { border-left-color: #8b5cf6; }
+
+.kpi-content small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.kpi-content strong {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-main);
+  letter-spacing: -1px;
+}
+
+.kpi-subtext {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kpi-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kpi-blue .kpi-icon-box { background: var(--primary-light); color: var(--primary); }
+.kpi-danger .kpi-icon-box { background: var(--danger-bg); color: var(--danger); }
+.kpi-success .kpi-icon-box { background: var(--success-bg); color: var(--success); }
+.kpi-purple .kpi-icon-box { background: #f3e8ff; color: #8b5cf6; }
+[data-theme="dark"] .kpi-purple .kpi-icon-box { background: rgba(139, 92, 246, 0.25); color: #c084fc; }
+
+/* 2-COLUMN DESKTOP LAYOUT */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* TABLE TOOLBAR */
+.table-toolbar {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+}
+
+.toolbar-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.search-box {
+  position: relative;
+  min-width: 240px;
+  flex: 1;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 12px 8px 36px;
+  font-size: 13.5px;
+  color: var(--text-main);
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.select-filter {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-main);
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.select-filter:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 6px var(--primary-glow);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  border-color: var(--border-subtle);
+  color: var(--text-main);
+}
+
+.btn-secondary:hover {
+  background: var(--border-subtle);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.live-clock-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* MODERN DATA TABLE */
+.table-responsive {
+  overflow-x: auto;
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+.data-table {
+  width: 100%;
+  min-width: 880px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.data-table th {
+  background: var(--bg-card-subtle);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+  background: var(--bg-card);
+  transition: background-color 0.15s;
+}
+
+.data-table tbody tr:hover td {
+  background-color: var(--bg-card-subtle);
+}
+
+.data-table tr.escalated-row td {
+  background-color: rgba(220, 38, 38, 0.04);
+}
+
+.data-table tr.escalated-row td:first-child {
+  box-shadow: inset 4px 0 0 var(--danger);
+}
+
+/* TABLE CELL CONTENT HELPERS */
+.complaint-primary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cat-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.complaint-code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.complaint-desc {
+  font-size: 13px;
+  color: var(--text-main);
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.consumer-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.zone-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* BADGES */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-New { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+.status-New .status-dot { background: var(--info); }
+
+.status-Assigned { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
+.status-Assigned .status-dot { background: var(--warning); }
+
+.status-In-progress { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-glow); }
+.status-In-progress .status-dot { background: var(--primary); }
+
+.status-Resolved { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+.status-Resolved .status-dot { background: var(--success); }
+
+.badge-escalated {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  margin-top: 4px;
+  text-transform: uppercase;
+  animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% { border-color: var(--danger-border); }
+  50% { border-color: var(--danger); }
+}
+
+/* SLA PROGRESS METER */
+.sla-box {
+  min-width: 150px;
+}
+
+.sla-progress-track {
+  height: 6px;
+  background: var(--border-subtle);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.sla-progress-bar {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.sla-progress-bar.ok { background: var(--success); }
+.sla-progress-bar.warn { background: var(--warning); }
+.sla-progress-bar.bad { background: var(--danger); }
+
+.sla-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sla-text.ok { color: var(--success); }
+.sla-text.warn { color: var(--warning); }
+.sla-text.bad { color: var(--danger); font-weight: 700; }
+
+/* ASSIGNEE SELECTOR */
+.assign-select {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+  font-size: 12.5px;
+  color: var(--text-main);
+  outline: none;
+  cursor: pointer;
+  max-width: 170px;
+}
+
+.assign-select:focus {
+  border-color: var(--primary);
+}
+
+/* SIDEBAR WIDGETS */
+.widget-card {
+  padding: 20px;
+}
+
+.widget-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.category-stat-row {
+  margin-bottom: 12px;
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.category-bar-bg {
+  height: 8px;
+  background: var(--border-subtle);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.category-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  transition: width 0.4s ease;
+}
+
+/* CREW WORKLOAD */
+.crew-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.crew-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.crew-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.crew-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crew-details strong {
+  font-size: 13px;
+  font-weight: 700;
+  display: block;
+}
+
+.crew-details span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.crew-load-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+}
+
+.crew-load-low { background: var(--success-bg); color: var(--success); }
+.crew-load-med { background: var(--warning-bg); color: var(--warning); }
+.crew-load-high { background: var(--danger-bg); color: var(--danger); }
+
+/* CONSUMER VIEW STYLES */
+.consumer-banner {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.consumer-profile h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.consumer-details-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.consumer-tag {
+  background: rgba(255, 255, 255, 0.18);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.consumer-grid {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* FORM STYLES */
+.form-card {
+  padding: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--text-main);
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.form-helper {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sla-notice-box {
+  background: var(--primary-light);
+  border: 1px solid var(--primary-glow);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 600;
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* CONSUMER COMPLAINT CARD */
+.complaint-card {
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.complaint-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.complaint-id-cat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.complaint-id-cat strong {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* MODERN STEPPER */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin: 22px 0 16px;
+}
+
+.stepper::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  background: var(--border-subtle);
+  z-index: 1;
+}
+
+.step-node {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border-strong);
+  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.step-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.step-node.completed .step-circle {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.step-node.completed .step-label {
+  color: var(--text-main);
+}
+
+.step-node.active .step-circle {
+  background: var(--bg-card);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+.step-node.active .step-label {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* FOOTER */
+footer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  width: 100%;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* MODAL & DRAWER */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-content {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-xl);
+  z-index: 101;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.drawer-backdrop.open .drawer-content {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card-subtle);
+}
+
+.drawer-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.drawer-footer {
+  padding: 18px 24px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+}
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+  margin-top: 18px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 7px;
+  width: 2px;
+  background: var(--border-subtle);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -24px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 3px solid var(--primary);
+}
+
+.timeline-content strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.timeline-content time {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* TOAST NOTIFICATION */
+#toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 200;
+  background: var(--text-main);
+  color: var(--bg-card);
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(60px);
+  opacity: 0;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+#toast.on {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 1024px) {
+  .dashboard-layout, .consumer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side-panel {
+    order: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-container {
+    padding: 10px 16px;
+  }
+  main {
+    padding: 16px;
+  }
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .toolbar-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION BAR -->
+<header class="top-nav">
+  <div class="nav-container">
+    <div class="brand-wrapper">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>
+          CSPDCL Central Discom
+          <span class="brand-badge">Raipur Region</span>
+        </h1>
+        <div class="brand-sub">Chhattisgarh State Power Distribution Company Ltd.</div>
+      </div>
+    </div>
+
+    <!-- ROLE SWITCHER -->
+    <div class="nav-center">
+      <div class="segmented-control" role="group" aria-label="Portal Selection">
+        <button class="seg-btn" data-r="consumer" onclick="setRole('consumer')" aria-pressed="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Consumer Portal
+        </button>
+        <button class="seg-btn" data-r="supplier" onclick="setRole('supplier')" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+          Control Room (Discom)
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <div class="live-clock-pill" id="liveClock" title="Central Circle Live Grid Sync">--:--:-- IST</div>
+
+      <div class="pill-helpline" title="24x7 Toll Free Helpline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <span>1912</span>
+      </div>
+
+      <button class="btn-icon" onclick="toggleTheme()" aria-label="Toggle Dark/Light Mode" id="themeBtn" title="Toggle Dark/Light Theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN VIEW CONTAINER -->
+<main id="view"></main>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <strong>CSPDCL Centralized Grievance Redressal System</strong> · Enterprise Operations v2.4
+  </div>
+  <div>
+    Demo System with Live Simulation Data · Not an official CSPDCL Production Deployment.
+  </div>
+</footer>
+
+<!-- AUDIT DETAIL DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer(event)">
+  <div class="drawer-content" id="drawerContent">
+    <div class="drawer-header">
+      <div>
+        <h3 id="drawerTitle" style="font-size:17px;font-weight:800;color:var(--text-main);">Complaint Details</h3>
+        <div id="drawerSubtitle" style="font-size:12.5px;color:var(--text-muted);">Inspection & Audit Logs</div>
+      </div>
+      <button class="btn-icon" onclick="closeDrawerNow()" aria-label="Close Drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </div>
+</div>
+
+<!-- TOAST ALERT -->
+<div id="toast" role="status" aria-live="polite">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+  <span id="toastMsg">Status updated</span>
+</div>
+
+<script>
+/* CORE DATA & CONSTANTS */
+const H = 36e5;
+const now = () => Date.now();
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Service Level Agreements & Categories
+const CATS = {
+  'Power cut': { sla: 4, role: 'Lineman', icon: 'zap', color: '#0284c7' },
+  'Damaged line or pole': { sla: 6, role: 'Lineman', icon: 'alert-triangle', color: '#dc2626' },
+  'Voltage fluctuation': { sla: 8, role: 'Lineman', icon: 'activity', color: '#d97706' },
+  'Meter issue': { sla: 24, role: 'JE', icon: 'cpu', color: '#8b5cf6' },
+  'Billing dispute': { sla: 48, role: 'JE', icon: 'file-text', color: '#059669' }
+};
+
+const ZONES = ['Shankar Nagar', 'Pandri', 'Tatibandh'];
+
+const STAFF = [
+  { id: 'L1', n: 'Ramesh Sahu', r: 'Lineman', z: ['Shankar Nagar'], phone: '+91 98271 22341' },
+  { id: 'L2', n: 'Dinesh Verma', r: 'Lineman', z: ['Pandri'], phone: '+91 94252 88123' },
+  { id: 'L3', n: 'Kamal Sinha', r: 'Lineman', z: ['Tatibandh'], phone: '+91 97531 44512' },
+  { id: 'J1', n: 'Anita Tiwari', r: 'JE (Raipur North)', z: ['Shankar Nagar', 'Pandri'], phone: '+91 98930 11982' },
+  { id: 'J2', n: 'Sandeep Yadav', r: 'JE (Raipur West)', z: ['Tatibandh'], phone: '+91 94060 77334' }
+];
+
+const ME = {
+  name: 'Meena Patel',
+  no: '4410 2287 31',
+  zone: 'Shankar Nagar',
+  phone: '+91 98260 11455',
+  sanctionedLoad: '3.0 kW (Domestic LT)',
+  meterNo: 'CSPD-LT-99412',
+  feeder: 'Shankar Nagar 11kV Feeder #3'
+};
+
+/* STATE */
+let role = 'supplier'; // default to control room or consumer
+let auto = true;
+let fs = 'all'; // status filter
+let fz = 'all'; // zone filter
+let fc = 'all'; // category filter
+let fq = '';    // search query
+let seq = 1048;
+let C = [];
+
+/* HELPERS */
+const S = id => STAFF.find(s => s.id === id);
+const sla = c => CATS[c.cat].sla * H;
+const due = c => c.created + sla(c);
+const isOpen = c => c.status !== 'Resolved';
+const isEsc = c => isOpen(c) && now() > due(c);
+
+const dur = ms => {
+  const m = Math.round(Math.abs(ms) / 6e4);
+  const h = Math.floor(m / 60);
+  return h ? h + 'h ' + (m % 60) + 'm' : m + 'm';
+};
+
+const formatClock = ts => {
+  const d = new Date(ts);
+  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ', ' + d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+};
+
+const load = id => C.filter(c => c.assignee === id && isOpen(c)).length;
+
+const add = (c, m, t) => c.log.push({ t: t || now(), m });
+
+function assign(c, id, t) {
+  c.assignee = id;
+  if (c.status === 'New') c.status = 'Assigned';
+  const staffMember = S(id);
+  add(c, `Assigned to ${staffMember ? staffMember.n + ' (' + staffMember.r + ')' : 'Staff'}`, t);
+}
+
+function pick(c) {
+  let l = STAFF.filter(s => s.r.startsWith(CATS[c.cat].role) && s.z.includes(c.zone));
+  if (!l.length) l = STAFF.filter(s => s.r.startsWith(CATS[c.cat].role));
+  return l.sort((a, b) => load(a.id) - load(b.id))[0];
+}
+
+function mk(cn, mine, cat, zone, desc, ago, status, asg, took) {
+  const c = {
+    id: 'CMP-' + (seq++),
+    cn,
+    mine,
+    cat,
+    zone,
+    desc,
+    created: now() - ago * H,
+    status: 'New',
+    assignee: null,
+    log: []
+  };
+  add(c, 'Complaint registered through Helpline/Portal', c.created);
+  if (asg) {
+    assign(c, asg, c.created + 0.3 * H);
+  }
+  if (status === 'In progress' || status === 'Resolved') {
+    c.status = 'In progress';
+    add(c, 'Field inspection started by technician', c.created + 0.8 * H);
+  }
+  if (status === 'Resolved') {
+    c.status = 'Resolved';
+    c.resolved = c.created + took * H;
+    add(c, 'Issue rectified and power verified restored', c.resolved);
+  }
+  C.push(c);
+}
+
+// Initial mock data
+mk('Meena Patel', 1, 'Power cut', 'Shankar Nagar', 'No supply since morning in Block C, transformer trip.', 1.5, 'In progress', 'L1');
+mk('Meena Patel', 1, 'Meter issue', 'Shankar Nagar', 'Meter LCD display is blank, power consumption reading not visible.', 30, 'Assigned', 'J1');
+mk('Meena Patel', 1, 'Voltage fluctuation', 'Shankar Nagar', 'Lights flicker every evening around 7 pm, appliances stalling.', 60, 'Resolved', 'L1', 6);
+mk('Rakesh Kumar', 0, 'Power cut', 'Pandri', 'Transformer humming loudly and tripping repeatedly near Market Chowk.', 5.2, 'Assigned', 'L2');
+mk('Sunita Das', 0, 'Damaged line or pole', 'Tatibandh', 'Service wire hanging low near the school gate after heavy winds.', 2, 'In progress', 'L3');
+mk('Imran Khan', 0, 'Billing dispute', 'Pandri', 'Bill shows 640 units, average normal consumption is 180 units.', 20, 'Assigned', 'J1');
+mk('Pooja Sharma', 0, 'Voltage fluctuation', 'Tatibandh', 'Low voltage: Fans running very slow, refrigerator tripping.', 0.4, 'New');
+mk('Anil Gupta', 0, 'Meter issue', 'Tatibandh', 'New electronic meter running extraordinarily fast.', 50, 'Resolved', 'J2', 20);
+mk('Neha Joshi', 0, 'Power cut', 'Pandri', 'Phase down after yesterday evening storm.', 3, 'In progress', 'L2');
+mk('Vikram Rao', 0, 'Power cut', 'Pandri', 'Frequent short outages in lane 4.', 9, 'Resolved', 'L2', 3);
+seq = 1058;
+
+/* SVG ICON HELPER */
+function getIcon(name) {
+  const icons = {
+    'zap': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+    'alert-triangle': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
+    'activity': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>`,
+    'cpu': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>`,
+    'file-text': `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>`,
+    'map-pin': `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
+    'clock': `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+    'phone': `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`
+  };
+  return icons[name] || icons['zap'];
+}
+
+/* SLA PROGRESS BAR RENDERER */
+function sbar(c) {
+  const end = c.resolved || now();
+  const p = Math.min(100, (end - c.created) / sla(c) * 100);
+  const cls = c.resolved ? (end <= due(c) ? 'ok' : 'bad') : (p < 70 ? 'ok' : p < 100 ? 'warn' : 'bad');
+  
+  let t = '';
+  if (c.resolved) {
+    t = end <= due(c) ? 'Within SLA' : 'SLA Breached';
+  } else if (now() > due(c)) {
+    t = 'Overdue by ' + dur(now() - due(c));
+  } else {
+    t = dur(due(c) - now()) + ' remaining';
+  }
+
+  return `
+    <div class="sla-box">
+      <div class="sla-progress-track">
+        <div class="sla-progress-bar ${cls}" style="width: ${p}%"></div>
+      </div>
+      <div class="sla-text ${cls}">
+        ${getIcon('clock')}
+        <span>${t}</span>
+      </div>
+    </div>
+  `;
+}
+
+/* BADGES */
+function badges(c) {
+  const statusKey = c.status.replace(/\s+/g, '-');
+  let html = `<span class="status-pill status-${statusKey}"><span class="status-dot"></span>${c.status}</span>`;
+  if (isEsc(c)) {
+    html += `<div class="badge-escalated">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      Escalated to AE
+    </div>`;
+  }
+  return html;
+}
+
+/* ==========================================================================
+   CONSUMER VIEW
+   ========================================================================== */
+function consumerView() {
+  const mine = C.filter(c => c.mine).sort((a, b) => b.created - a.created);
+  const openCount = mine.filter(isOpen).length;
+  const resolvedCount = mine.length - openCount;
+
+  return `
+    <!-- CONSUMER HERO BANNER -->
+    <div class="consumer-banner">
+      <div class="consumer-profile">
+        <h2>Namaste, ${ME.name}</h2>
+        <div class="consumer-details-tags">
+          <span class="consumer-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="8" x2="17" y2="8"></line><line x1="7" y1="12" x2="13" y2="12"></line></svg>
+            Consumer No: <strong>${ME.no}</strong>
+          </span>
+          <span class="consumer-tag">
+            ${getIcon('map-pin')}
+            ${ME.zone} Circle, Raipur
+          </span>
+          <span class="consumer-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            Load: ${ME.sanctionedLoad}
+          </span>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;">
+        <div style="text-align:right;">
+          <div style="font-size:12px;opacity:0.8;font-weight:600;">ACTIVE GRIEVANCES</div>
+          <div style="font-size:32px;font-weight:800;">${openCount}</div>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,0.25);"></div>
+        <div style="text-align:right;">
+          <div style="font-size:12px;opacity:0.8;font-weight:600;">RESOLVED</div>
+          <div style="font-size:32px;font-weight:800;">${resolvedCount}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTAGE ADVISORY BANNER -->
+    <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:14px 20px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--success-bg);color:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <div>
+          <strong style="font-size:14px;color:var(--text-main);">Grid Status: Normal Operations</strong>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0;">${ME.feeder} is running normally without scheduled maintenance outages.</p>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="toast('Checking 33/11kV Substation Telemetry... All lines nominal.')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+        Refresh Feeder Telemetry
+      </button>
+    </div>
+
+    <!-- MAIN CONSUMER WORKSPACE -->
+    <div class="consumer-grid">
+      <!-- LODGE COMPLAINT FORM -->
+      <div class="card form-card">
+        <h3 style="font-size:18px;font-weight:800;margin-bottom:6px;color:var(--text-main);">Lodge New Complaint</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">Instant automated dispatch to local area lineman & Junior Engineer.</p>
+
+        <form onsubmit="submitC(event)">
+          <div class="form-group">
+            <label class="form-label" for="cat">Grievance Category</label>
+            <select class="form-control" id="cat" onchange="updateHint()">
+              ${Object.keys(CATS).map(k => `<option value="${k}">${k} (SLA: ${CATS[k].sla}h)</option>`).join('')}
+            </select>
+            <div id="slaNotice" class="sla-notice-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <div id="hintText"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="zone">Sub-Division / Area</label>
+            <select class="form-control" id="zone">
+              ${ZONES.map(z => `<option value="${z}" ${z === ME.zone ? 'selected' : ''}>${z} Division</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="contactPhone">Contact Phone Number</label>
+            <input class="form-control" id="contactPhone" type="tel" value="${ME.phone}" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="desc">Issue Description & Landmark</label>
+            <textarea class="form-control" id="desc" rows="3" required placeholder="Describe what happened, e.g. Single phase outage near Transformer #2, Block C."></textarea>
+            <div class="form-helper">
+              ${getIcon('map-pin')} Provide house number or pole landmark for faster field response.
+            </div>
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="width:100%;padding:12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            Register & Dispatch Grievance
+          </button>
+        </form>
+      </div>
+
+      <!-- MY COMPLAINTS LIST -->
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <h3 style="font-size:18px;font-weight:800;color:var(--text-main);">My Grievance History</h3>
+          <span style="font-size:13px;font-weight:600;color:var(--text-muted);">${mine.length} Registered</span>
+        </div>
+
+        ${mine.map(cConsumerCard).join('') || `
+          <div class="card" style="padding:48px 24px;text-align:center;color:var(--text-muted);">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 14px;color:var(--text-faint);"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            <strong style="display:block;font-size:16px;color:var(--text-main);margin-bottom:4px;">No Registered Grievances</strong>
+            <p style="font-size:13px;">Your power line status is clear. Use the form on the left if you need field assistance.</p>
+          </div>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+const steps = ['Registered', 'Assigned', 'In Progress', 'Resolved'];
+const stepIndex = { 'New': 0, 'Assigned': 1, 'In progress': 2, 'Resolved': 3 };
+
+function cConsumerCard(c) {
+  const i = stepIndex[c.status];
+  const a = c.assignee && S(c.assignee);
+  const lastLog = c.log[c.log.length - 1];
+  const catData = CATS[c.cat] || { icon: 'zap' };
+
+  return `
+    <div class="card complaint-card">
+      <div class="complaint-card-header">
+        <div class="complaint-id-cat">
+          <div class="cat-icon-badge">
+            ${getIcon(catData.icon)}
+          </div>
+          <div>
+            <strong style="color:var(--text-main);font-size:15px;">${c.id} · ${esc(c.cat)}</strong>
+            <div class="consumer-meta">${c.zone} · Registered on ${formatClock(c.created)}</div>
+          </div>
+        </div>
+        <div>
+          ${badges(c)}
+        </div>
+      </div>
+
+      <p style="font-size:14px;color:var(--text-main);margin-bottom:16px;background:var(--bg-card-subtle);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+        "${esc(c.desc)}"
+      </p>
+
+      <!-- STEPPER -->
+      <div class="stepper">
+        ${steps.map((st, idx) => {
+          let nodeClass = '';
+          if (idx < i) nodeClass = 'completed';
+          else if (idx === i) nodeClass = 'active';
+          return `
+            <div class="step-node ${nodeClass}">
+              <div class="step-circle">
+                ${idx < i ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>` : (idx + 1)}
+              </div>
+              <div class="step-label">${st}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:12px;border-top:1px solid var(--border-subtle);padding-top:14px;">
+        <div>
+          ${sbar(c)}
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12.5px;color:var(--text-muted);">
+            ${a ? `<strong>${a.n}</strong> (${a.r}) · ${a.phone}` : `<span style="color:var(--warning);font-weight:600;">Dispatching local crew...</span>`}
+          </div>
+          <div style="font-size:11.5px;color:var(--text-faint);">
+            Latest status: ${esc(lastLog.m)} (${dur(now() - lastLog.t)} ago)
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+        <button class="btn btn-secondary btn-sm" onclick="openDrawer('${c.id}')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          View Full Audit Trail & History
+        </button>
+      </div>
+
+      ${isEsc(c) ? `
+        <div style="margin-top:12px;background:var(--danger-bg);border:1px solid var(--danger-border);color:var(--danger);font-size:12.5px;font-weight:600;padding:10px 14px;border-radius:var(--radius-md);display:flex;align-items:center;gap:10px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span>Automated Escalation Active: This case has exceeded its ${CATS[c.cat].sla}h SLA and has been prioritized on the Assistant Engineer's emergency roster.</span>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function updateHint() {
+  const catInput = $('#cat');
+  const catKey = (catInput && catInput.value && CATS[catInput.value]) ? catInput.value : Object.keys(CATS)[0];
+  const target = CATS[catKey] || CATS['Power cut'];
+  const roleName = target.role === 'JE' ? 'Junior Engineer (JE)' : 'Lineman / Field Technician';
+  const el = $('#hintText');
+  if (el) {
+    el.innerHTML = `<strong>Guaranteed SLA:</strong> Resolved within ${target.sla} hours by designated ${roleName}. Automatic AE escalation if delayed.`;
+  }
+}
+
+function submitC(e) {
+  e.preventDefault();
+  const catVal = $('#cat').value;
+  const zoneVal = $('#zone').value;
+  const descVal = $('#desc').value.trim();
+
+  const c = {
+    id: 'CMP-' + (seq++),
+    cn: ME.name,
+    mine: 1,
+    cat: catVal,
+    zone: zoneVal,
+    desc: descVal,
+    created: now(),
+    status: 'New',
+    assignee: null,
+    log: []
+  };
+
+  add(c, 'Complaint registered through Consumer Portal');
+  C.push(c);
+
+  if (auto) {
+    const chosen = pick(c);
+    if (chosen) assign(c, chosen.id);
+  }
+
+  toast(`${c.id} successfully registered! Dispatched to local crew.`);
+  render();
+}
+
+/* ==========================================================================
+   SUPPLIER / CONTROL ROOM VIEW
+   ========================================================================== */
+function supplierView() {
+  const op = C.filter(isOpen);
+  const res = C.filter(c => !isOpen(c));
+  const es = op.filter(isEsc).length;
+  const ok = res.filter(c => c.resolved <= due(c)).length;
+  const pct = res.length ? Math.round((ok / res.length) * 100) + '%' : '100%';
+
+  const cats = Object.keys(CATS).map(k => ({
+    k,
+    t: C.filter(c => c.cat === k).length,
+    o: op.filter(c => c.cat === k).length,
+    sla: CATS[k].sla
+  }));
+  const mx = Math.max(1, ...cats.map(x => x.t));
+
+  return `
+    <!-- CONTROL ROOM HEADER -->
+    <div class="hero-header">
+      <div class="hero-title">
+        <h2>Discom Control Room & Grid Grievance Center</h2>
+        <p>
+          <span class="live-indicator"><span class="live-dot"></span> Telemetry Live Sync</span>
+          <span>Raipur Central Circle · Shankar Nagar, Pandri & Tatibandh Zones</span>
+        </p>
+      </div>
+
+      <div class="hero-controls">
+        <label class="switch-control" title="Automatically pick least loaded lineman or JE">
+          <input type="checkbox" ${auto ? 'checked' : ''} onchange="toggleAuto(this.checked)" style="display:none;">
+          <div class="switch-toggle"></div>
+          <span>Auto-Assign Engine</span>
+        </label>
+
+        <button class="btn btn-secondary" onclick="exportCSV()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Export CSV
+        </button>
+
+        <button class="btn btn-primary" onclick="openNewComplaintModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          + Log Walk-In / Call
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="card kpi-card kpi-blue ${fs === 'Open' ? 'active-filter' : ''}" onclick="setFilter('status', fs === 'Open' ? 'all' : 'Open')">
+        <div class="kpi-content">
+          <small>Open Grievances</small>
+          <strong>${op.length}</strong>
+          <div class="kpi-subtext">Click to filter active issues</div>
+        </div>
+        <div class="kpi-icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </div>
+      </div>
+
+      <div class="card kpi-card kpi-danger ${fs === 'Escalated' ? 'active-filter' : ''}" onclick="setFilter('status', fs === 'Escalated' ? 'all' : 'Escalated')">
+        <div class="kpi-content">
+          <small>Escalated (AE Intervention)</small>
+          <strong style="${es > 0 ? 'color:var(--danger)' : ''}">${es}</strong>
+          <div class="kpi-subtext">${es > 0 ? '⚠️ Immediate Action Required' : '✓ Zero Critical Breaches'}</div>
+        </div>
+        <div class="kpi-icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </div>
+      </div>
+
+      <div class="card kpi-card kpi-success ${fs === 'Resolved' ? 'active-filter' : ''}" onclick="setFilter('status', fs === 'Resolved' ? 'all' : 'Resolved')">
+        <div class="kpi-content">
+          <small>Total Resolved</small>
+          <strong>${res.length}</strong>
+          <div class="kpi-subtext">${ok} fulfilled within guaranteed SLA</div>
+        </div>
+        <div class="kpi-icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+      </div>
+
+      <div class="card kpi-card kpi-purple">
+        <div class="kpi-content">
+          <small>SLA Compliance Rate</small>
+          <strong>${pct}</strong>
+          <div class="kpi-subtext">CSPDCL Quality Standard 90%+</div>
+        </div>
+        <div class="kpi-icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTROL ROOM LAYOUT -->
+    <div class="dashboard-layout">
+      <!-- TABLE CARD -->
+      <div class="card" style="overflow:hidden;">
+        <!-- TOOLBAR -->
+        <div class="table-toolbar">
+          <div class="toolbar-filters">
+            <!-- SEARCH -->
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input class="search-input" type="search" placeholder="Search by ID, Consumer, Area, Keyword..." value="${esc(fq)}" oninput="handleSearch(this.value)">
+            </div>
+
+            <!-- STATUS SELECT -->
+            <select class="select-filter" onchange="setFilter('status', this.value)">
+              <option value="all" ${fs === 'all' ? 'selected' : ''}>Status: All</option>
+              <option value="Open" ${fs === 'Open' ? 'selected' : ''}>Status: All Open (${op.length})</option>
+              <option value="New" ${fs === 'New' ? 'selected' : ''}>New / Unassigned</option>
+              <option value="Assigned" ${fs === 'Assigned' ? 'selected' : ''}>Assigned</option>
+              <option value="In progress" ${fs === 'In progress' ? 'selected' : ''}>In Progress</option>
+              <option value="Resolved" ${fs === 'Resolved' ? 'selected' : ''}>Resolved</option>
+              <option value="Escalated" ${fs === 'Escalated' ? 'selected' : ''}>⚠️ Escalated to AE</option>
+            </select>
+
+            <!-- ZONE SELECT -->
+            <select class="select-filter" onchange="setFilter('zone', this.value)">
+              <option value="all" ${fz === 'all' ? 'selected' : ''}>Zone: All</option>
+              ${ZONES.map(z => `<option value="${z}" ${fz === z ? 'selected' : ''}>${z}</option>`).join('')}
+            </select>
+
+            <!-- CATEGORY SELECT -->
+            <select class="select-filter" onchange="setFilter('category', this.value)">
+              <option value="all" ${fc === 'all' ? 'selected' : ''}>Category: All</option>
+              ${Object.keys(CATS).map(k => `<option value="${k}" ${fc === k ? 'selected' : ''}>${k}</option>`).join('')}
+            </select>
+
+            ${(fs !== 'all' || fz !== 'all' || fc !== 'all' || fq) ? `
+              <button class="btn btn-secondary btn-sm" onclick="resetFilters()">Clear Filters</button>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- TABLE CONTENT -->
+        <div class="table-responsive" id="tbl"></div>
+      </div>
+
+      <!-- SIDEBAR STATS & CREW -->
+      <div class="side-panel">
+        <!-- CATEGORY DISTRIBUTION -->
+        <div class="card widget-card">
+          <div class="widget-title">
+            <span>Complaints by Category</span>
+            <span style="font-size:12px;color:var(--text-muted);font-weight:500;">Active / Total</span>
+          </div>
+
+          ${cats.map(x => `
+            <div class="category-stat-row">
+              <div class="category-header">
+                <span style="display:flex;align-items:center;gap:6px;">
+                  <span style="color:${CATS[x.k].color}">${getIcon(CATS[x.k].icon)}</span>
+                  <span>${x.k}</span>
+                </span>
+                <span style="color:var(--text-muted);font-size:12px;">
+                  <strong style="color:var(--text-main);">${x.o}</strong> open of ${x.t}
+                </span>
+              </div>
+              <div class="category-bar-bg">
+                <div class="category-bar-fill" style="width: ${(x.t / mx) * 100}%; background:${CATS[x.k].color}"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- FIELD STAFF WORKLOAD ROSTER -->
+        <div class="card widget-card">
+          <div class="widget-title">
+            <span>Field Crew Availability</span>
+            <span class="live-indicator"><span class="live-dot"></span> On Duty</span>
+          </div>
+
+          <div class="crew-list">
+            ${STAFF.map(s => {
+              const ld = load(s.id);
+              const badgeCls = ld === 0 ? 'crew-load-low' : (ld <= 2 ? 'crew-load-med' : 'crew-load-high');
+              return `
+                <div class="crew-item">
+                  <div class="crew-info">
+                    <div class="crew-avatar">${s.n.split(' ').map(p => p[0]).join('')}</div>
+                    <div class="crew-details">
+                      <strong>${s.n}</strong>
+                      <span>${s.r} · ${s.z.join(', ')}</span>
+                    </div>
+                  </div>
+                  <div style="text-align:right;">
+                    <span class="crew-load-badge ${badgeCls}">${ld} Active</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- SLA POLICY ACCORDION / INFO -->
+        <div class="card widget-card" style="background:var(--bg-card-subtle);">
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;color:var(--text-main);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            CSPDCL SLA Guarantee Rules
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);line-height:1.4;">
+            As per Chhattisgarh Electricity Regulatory Commission standards: Power cuts (4 hrs), Line hazards (6 hrs), Voltage fluctuations (8 hrs), Meter faults (24 hrs). Unresolved tickets auto-trigger Assistant Engineer escalation.
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* TABLE RENDERING */
+function table() {
+  const q = fq.toLowerCase().trim();
+  const filtered = C.filter(c => {
+    const matchesStatus = (fs === 'all') || (fs === 'Open' ? isOpen(c) : (fs === 'Escalated' ? isEsc(c) : c.status === fs));
+    const matchesZone = (fz === 'all') || (c.zone === fz);
+    const matchesCategory = (fc === 'all') || (c.cat === fc);
+    const matchesQuery = !q || (c.id + ' ' + c.cn + ' ' + c.zone + ' ' + c.cat + ' ' + c.desc).toLowerCase().includes(q);
+    return matchesStatus && matchesZone && matchesCategory && matchesQuery;
+  }).sort((a, b) => {
+    // Priority: Escalated first, then Open, then Earliest Due
+    return (isEsc(b) - isEsc(a)) || (isOpen(b) - isOpen(a)) || (due(a) - due(b));
+  });
+
+  const actionLabels = {
+    'New': 'Auto-Assign',
+    'Assigned': 'Dispatch Crew',
+    'In progress': 'Mark Resolved'
+  };
+
+  const tbl = $('#tbl');
+  if (!tbl) return;
+
+  if (!filtered.length) {
+    tbl.innerHTML = `
+      <div style="padding: 48px 24px; text-align: center; color: var(--text-muted);">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto 12px; color: var(--text-faint);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <strong style="display:block; font-size:16px; color:var(--text-main); margin-bottom:4px;">No matching grievances found</strong>
+        <p style="font-size:13px;">Try clearing your search query or reset the category/status filters.</p>
+        <button class="btn btn-secondary btn-sm" onclick="resetFilters()" style="margin-top:12px;">Reset All Filters</button>
+      </div>
+    `;
+    return;
+  }
+
+  tbl.innerHTML = `
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Grievance ID & Issue</th>
+          <th>Consumer</th>
+          <th>Zone</th>
+          <th>Target SLA</th>
+          <th>Status</th>
+          <th>Crew Assigned</th>
+          <th style="text-align:right;">Workflow Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filtered.map(c => {
+          const catData = CATS[c.cat] || { icon: 'zap' };
+          const actionText = actionLabels[c.status];
+          return `
+            <tr class="${isEsc(c) ? 'escalated-row' : ''}">
+              <td>
+                <div class="complaint-primary">
+                  <div class="cat-icon-badge" style="background:${catData.color}15; color:${catData.color};">
+                    ${getIcon(catData.icon)}
+                  </div>
+                  <div>
+                    <span class="complaint-code" onclick="openDrawer('${c.id}')">${c.id}</span>
+                    <span style="font-weight:700; margin-left:6px; color:var(--text-main); font-size:13px;">${esc(c.cat)}</span>
+                    <div class="complaint-desc" title="${esc(c.desc)}">${esc(c.desc)}</div>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <div style="font-weight:600; color:var(--text-main); font-size:13px;">${esc(c.cn)}</div>
+                <div class="consumer-meta">${dur(now() - c.created)} ago</div>
+              </td>
+
+              <td>
+                <div class="zone-tag">
+                  ${getIcon('map-pin')}
+                  <span>${c.zone}</span>
+                </div>
+              </td>
+
+              <td>
+                ${sbar(c)}
+              </td>
+
+              <td>
+                ${badges(c)}
+              </td>
+
+              <td>
+                <select class="assign-select" aria-label="Assign technician" onchange="reassign('${c.id}', this.value)" ${isOpen(c) ? '' : 'disabled'}>
+                  <option value="">Unassigned</option>
+                  ${STAFF.map(s => `
+                    <option value="${s.id}" ${s.id === c.assignee ? 'selected' : ''}>
+                      ${s.n} (${s.r.split(' ')[0]})
+                    </option>
+                  `).join('')}
+                </select>
+              </td>
+
+              <td style="text-align:right;">
+                ${actionText ? `
+                  <button class="btn btn-sm ${c.status === 'New' ? 'btn-secondary' : 'btn-primary'}" onclick="act('${c.id}')">
+                    ${actionText}
+                  </button>
+                ` : `
+                  <button class="btn btn-secondary btn-sm" onclick="openDrawer('${c.id}')">
+                    Audit Log
+                  </button>
+                `}
+              </td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+/* ACTIONS */
+function getComplaint(id) {
+  return C.find(c => c.id === id);
+}
+
+function reassign(id, val) {
+  const c = getComplaint(id);
+  if (val && val !== c.assignee) {
+    assign(c, val);
+    toast(`${id} reassigned to ${S(val).n}`);
+  }
+  render();
+}
+
+function act(id) {
+  const c = getComplaint(id);
+  if (!c) return;
+
+  if (c.status === 'New') {
+    const picked = pick(c);
+    if (picked) {
+      assign(c, picked.id);
+      toast(`${id} assigned to ${S(picked.id).n}`);
+    }
+  } else if (c.status === 'Assigned') {
+    c.status = 'In progress';
+    add(c, 'Work in progress by field crew');
+    toast(`Crew dispatched for ${id}`);
+  } else if (c.status === 'In progress') {
+    c.status = 'Resolved';
+    c.resolved = now();
+    add(c, 'Issue marked resolved & verified');
+    toast(`${id} marked as fully resolved`);
+  }
+  render();
+}
+
+function toggleAuto(val) {
+  auto = val;
+  toast(`Auto-assign engine ${auto ? 'enabled' : 'disabled'}`);
+}
+
+function handleSearch(val) {
+  fq = val;
+  table();
+}
+
+function setFilter(type, val) {
+  if (type === 'status') fs = val;
+  if (type === 'zone') fz = val;
+  if (type === 'category') fc = val;
+  render();
+}
+
+function resetFilters() {
+  fs = 'all';
+  fz = 'all';
+  fc = 'all';
+  fq = '';
+  render();
+}
+
+/* AUDIT DETAIL DRAWER */
+function openDrawer(id) {
+  const c = getComplaint(id);
+  if (!c) return;
+
+  const a = c.assignee && S(c.assignee);
+  $('#drawerTitle').textContent = `${c.id} · ${c.cat}`;
+  $('#drawerSubtitle').textContent = `Registered by ${c.cn} in ${c.zone}`;
+
+  const catData = CATS[c.cat] || { sla: 4, role: 'Lineman' };
+
+  $('#drawerBody').innerHTML = `
+    <div style="background:var(--bg-card-subtle);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:14px;margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:12.5px;color:var(--text-muted);">Current Status:</span>
+        <div>${badges(c)}</div>
+      </div>
+      <div style="font-size:14px;color:var(--text-main);margin-bottom:10px;">
+        <strong>Issue:</strong> "${esc(c.desc)}"
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;color:var(--text-muted);border-top:1px solid var(--border-subtle);padding-top:10px;">
+        <div><strong>Zone:</strong> ${c.zone}</div>
+        <div><strong>Target SLA:</strong> ${catData.sla} Hours</div>
+        <div><strong>Designated Role:</strong> ${catData.role}</div>
+        <div><strong>Field Crew:</strong> ${a ? a.n : 'Pending Assignment'}</div>
+      </div>
+    </div>
+
+    <div>
+      <h4 style="font-size:14px;font-weight:700;color:var(--text-main);margin-bottom:4px;">Grievance Progress Audit Log</h4>
+      <div class="timeline">
+        ${c.log.map(item => `
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <strong>${esc(item.m)}</strong>
+              <time>${formatClock(item.t)} (${dur(now() - item.t)} ago)</time>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    ${isOpen(c) ? `
+      <div style="margin-top:20px;border-top:1px solid var(--border-subtle);padding-top:16px;">
+        <label class="form-label" for="addNoteInput">Add Operator Note / Log Entry</label>
+        <div style="display:flex;gap:8px;">
+          <input class="form-control" id="addNoteInput" placeholder="e.g. Consumer contacted, crew on site...">
+          <button class="btn btn-secondary btn-sm" onclick="appendNote('${c.id}')">Add Note</button>
+        </div>
+      </div>
+    ` : ''}
+  `;
+
+  $('#drawerFooter').innerHTML = `
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      ${c.status === 'In progress' ? `
+        <button class="btn btn-primary" onclick="act('${c.id}');closeDrawerNow();">Mark Resolved</button>
+      ` : c.status === 'Assigned' ? `
+        <button class="btn btn-primary" onclick="act('${c.id}');closeDrawerNow();">Dispatch Crew</button>
+      ` : ''}
+      <button class="btn btn-secondary" onclick="closeDrawerNow()">Close</button>
+    </div>
+  `;
+
+  $('#drawerBackdrop').classList.add('open');
+}
+
+function appendNote(id) {
+  const inp = $('#addNoteInput');
+  if (!inp || !inp.value.trim()) return;
+  const c = getComplaint(id);
+  if (c) {
+    add(c, inp.value.trim());
+    toast('Audit log entry appended');
+    openDrawer(id);
+    render();
+  }
+}
+
+function closeDrawer(e) {
+  if (e.target.id === 'drawerBackdrop') {
+    closeDrawerNow();
+  }
+}
+
+function closeDrawerNow() {
+  $('#drawerBackdrop').classList.remove('open');
+}
+
+/* NEW COMPLAINT OPERATOR MODAL */
+function openNewComplaintModal() {
+  $('#drawerTitle').textContent = `Log Walk-In / Call Grievance`;
+  $('#drawerSubtitle').textContent = `Register complaint on behalf of consumer`;
+
+  $('#drawerBody').innerHTML = `
+    <form onsubmit="submitOperatorComplaint(event)">
+      <div class="form-group">
+        <label class="form-label">Consumer Name</label>
+        <input class="form-control" id="opCn" required placeholder="e.g. Rajesh Singh">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-control" id="opCat">
+          ${Object.keys(CATS).map(k => `<option value="${k}">${k} (${CATS[k].sla}h SLA)</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Area / Sub-division</label>
+        <select class="form-control" id="opZone">
+          ${ZONES.map(z => `<option value="${z}">${z}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Issue Details</label>
+        <textarea class="form-control" id="opDesc" required placeholder="Consumer reported sparking or voltage dip..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;">Register & Auto-Dispatch</button>
+    </form>
+  `;
+
+  $('#drawerFooter').innerHTML = `
+    <button class="btn btn-secondary" onclick="closeDrawerNow()" style="width:100%;">Cancel</button>
+  `;
+
+  $('#drawerBackdrop').classList.add('open');
+}
+
+function submitOperatorComplaint(e) {
+  e.preventDefault();
+  const cn = $('#opCn').value.trim();
+  const cat = $('#opCat').value;
+  const zone = $('#opZone').value;
+  const desc = $('#opDesc').value.trim();
+
+  const c = {
+    id: 'CMP-' + (seq++),
+    cn,
+    mine: 0,
+    cat,
+    zone,
+    desc,
+    created: now(),
+    status: 'New',
+    assignee: null,
+    log: []
+  };
+
+  add(c, 'Logged by Discom Control Room Operator');
+  C.push(c);
+
+  if (auto) {
+    const chosen = pick(c);
+    if (chosen) assign(c, chosen.id);
+  }
+
+  closeDrawerNow();
+  toast(`${c.id} created and dispatched!`);
+  render();
+}
+
+/* CSV EXPORT */
+function exportCSV() {
+  const headers = ['Complaint ID', 'Consumer Name', 'Category', 'Zone', 'Status', 'Assigned To', 'Created Date', 'Target Due Date', 'Description'];
+  const rows = C.map(c => {
+    const a = c.assignee ? S(c.assignee).n : 'Unassigned';
+    return [
+      c.id,
+      `"${c.cn.replace(/"/g, '""')}"`,
+      c.cat,
+      c.zone,
+      c.status,
+      `"${a}"`,
+      `"${new Date(c.created).toLocaleString()}"`,
+      `"${new Date(due(c)).toLocaleString()}"`,
+      `"${c.desc.replace(/"/g, '""')}"`
+    ];
+  });
+
+  const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+  const encodedUri = encodeURI(csvContent);
+  const link = document.createElement('a');
+  link.setAttribute('href', encodedUri);
+  link.setAttribute('download', `CSPDCL_Complaints_Report_${new Date().toISOString().slice(0, 10)}.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  toast('Complaints exported to CSV successfully');
+}
+
+/* TOAST NOTIFICATION */
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast');
+  $('#toastMsg').textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 3000);
+}
+
+/* THEME TOGGLE */
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('cspdcl_theme', next); } catch (e) {}
+  updateThemeIcon(next);
+}
+
+function updateThemeIcon(theme) {
+  const icon = $('#themeIcon');
+  if (!icon) return;
+  if (theme === 'dark') {
+    icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+  } else {
+    icon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+  }
+}
+
+// Initial theme load
+(function() {
+  let saved = 'light';
+  try {
+    saved = localStorage.getItem('cspdcl_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) {
+    saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeIcon(saved);
+})();
+
+/* LIVE CLOCK */
+function updateLiveClock() {
+  const el = $('#liveClock');
+  if (el) {
+    const d = new Date();
+    el.textContent = d.toLocaleTimeString('en-IN', { hour12: false }) + ' IST';
+  }
+}
+setInterval(updateLiveClock, 1000);
+updateLiveClock();
+
+/* KEYBOARD SHORTCUTS */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDrawerNow();
+});
+
+/* PERIODIC AUTO-REFRESH FOR LIVE SLA BARS */
+setInterval(() => {
+  if (role === 'supplier') {
+    table();
+  }
+}, 30000);
+
+/* ROLE / VIEW SWITCH */
+function setRole(r) {
+  role = r;
+  document.querySelectorAll('.seg-btn').forEach(b => {
+    b.setAttribute('aria-pressed', b.getAttribute('data-r') === role);
+  });
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* RENDER CONTROLLER */
+function render() {
+  $('#view').innerHTML = role === 'consumer' ? consumerView() : supplierView();
+  document.querySelectorAll('.seg-btn').forEach(b => {
+    b.setAttribute('aria-pressed', b.getAttribute('data-r') === role);
+  });
+  if (role === 'supplier') {
+    table();
+  } else {
+    updateHint();
+  }
+}
+
+// Kickoff
+render();
+</script>
+</body>
+</html>
